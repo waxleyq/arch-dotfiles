@@ -1,0 +1,13 @@
+# Hardware-specific, NOT installed by default. The original machine is NVIDIA.
+# Install only if your fresh system has the same hardware.
+# NVIDIA proprietary driver (AUR):
+nvidia-580xx-dkms
+nvidia-580xx-utils
+nvidia-settings
+linux-headers
+# Alternatives for other hardware:
+# nvidia-open-dkms
+# mesa
+# vulkan-radeon
+# intel-media-driver
+# sof-firmware

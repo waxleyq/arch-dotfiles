@@ -1,0 +1,10 @@
+# Optional AUR applications. Installed only with --with-optional-apps.
+floorp-bin
+yandex-music
+spotify
+pamac-aur
+libpamac-aur
+lavat
+tty-clock
+surf
+grimblast-git

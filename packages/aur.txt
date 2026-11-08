@@ -1,0 +1,6 @@
+# AUR packages required for the exact look (theme, power menu, icon font, MS fonts).
+# Installed by restore.sh through yay.
+graphite-gtk-theme
+wlogout-git
+ttf-material-symbols-variable-git
+ttf-ms-fonts

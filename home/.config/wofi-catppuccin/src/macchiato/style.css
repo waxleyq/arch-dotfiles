@@ -1,0 +1,124 @@
+/* Мягкая черно-белая тема для Wofi */
+
+@define-color bg #1a1a1a;
+@define-color bg-light #2a2a2a;
+@define-color bg-lighter #3a3a3a;
+@define-color bg-hover #404040;
+@define-color text #d4d4d4;
+@define-color text-dim #a0a0a0;
+@define-color text-bright #eeeeee;
+@define-color border #3a3a3a;
+@define-color border-light #4a4a4a;
+@define-color accent #7a7a7a;
+@define-color accent-light #999999;
+
+* {
+  font-family: 'Inconsolata Nerd Font', monospace;
+  font-size: 14px;
+}
+
+/* Window */
+window {
+  margin: 0px;
+  padding: 15px;
+  border: 1px solid @border-light;
+  border-radius: 12px;
+  background-color: rgba(26, 26, 26, 0.85); /* полупрозрачный фон */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  animation: slideIn 0.3s ease-in-out both;
+}
+
+/* Slide In */
+@keyframes slideIn {
+  0% {
+     opacity: 0;
+     transform: scale(0.98);
+  }
+  100% {
+     opacity: 1;
+     transform: scale(1);
+  }
+}
+
+/* Inner Box */
+#inner-box {
+  margin: 5px;
+  padding: 10px;
+  border: none;
+  background-color: transparent;
+}
+
+/* Outer Box */
+#outer-box {
+  margin: 5px;
+  padding: 10px;
+  border: none;
+  background-color: transparent;
+}
+
+/* Scroll */
+#scroll {
+  margin: 0px;
+  padding: 5px 10px;
+  border: none;
+  background-color: transparent;
+}
+
+/* Input */
+#input {
+  margin: 5px 10px 15px 10px;
+  padding: 12px 16px;
+  border: 1px solid @border;
+  border-radius: 8px;
+  color: @text;
+  background-color: rgba(42, 42, 42, 0.9);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+#input:focus {
+  border-color: @accent-light;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 0 1px @accent-light;
+}
+
+#input image {
+    border: none;
+    color: @text-dim;
+}
+
+/* Text */
+#text {
+  margin: 5px 10px;
+  border: none;
+  color: @text;
+}
+
+#entry {
+  margin: 2px 0;
+  padding: 8px 10px;
+  background-color: transparent;
+  border-radius: 6px;
+}
+
+#entry arrow {
+  border: none;
+  color: @text-dim;
+}
+
+/* Selected Entry */
+#entry:selected {
+  background-color: rgba(58, 58, 58, 0.9);
+  border: 1px solid @border-light;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+#entry:selected #text {
+  color: @text-bright;
+}
+
+#entry:hover {
+  background-color: rgba(64, 64, 64, 0.9);
+}
+
+#entry:drop(active) {
+  background-color: @accent;
+}

@@ -1,0 +1,149 @@
+#!/bin/bash
+# wallpaper-next — последовательная смена обоев из каталога.
+# Изображения определяются по содержимому (MIME-типу), а не по имени/расширению,
+# поэтому подойдёт любой файл: достаточно закинуть картинку в каталог и нажать Super+W.
+# Скрипт обновляет симлинк ~/.cache/current_wallpaper, который использует hyprlock,
+# так что обои на экране блокировки всегда совпадают с текущими.
+
+set -u
+
+WALL_DIR="/home/waxley/Изображения/wall"
+STATE_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/wallpaper_index"
+CURRENT_LINK="${XDG_CACHE_HOME:-$HOME/.cache}/current_wallpaper"
+
+# Параметры анимации awww. Плавный, но не медленный fade с ease-кривой.
+# Для мгновенной смены без анимации задайте: (--transition-type none)
+AWWW_OPTS=(--transition-type fade --transition-duration 0.8 --transition-fps 60 --transition-bezier 0.4,0,0.2,1)
+
+mkdir -p "$(dirname "$STATE_FILE")" "$(dirname "$CURRENT_LINK")"
+
+# Собираем все файлы в каталоге и оставляем только изображения.
+# Проверка по MIME-типу, а null-разделители безопасно обрабатывают пробелы в именах.
+# LC_ALL=C даёт стабильный порядок независимо от локали.
+mapfile -d '' WALLS < <(
+    find "$WALL_DIR" -maxdepth 1 -type f -print0 |
+    LC_ALL=C sort -z |
+    while IFS= read -r -d '' f; do
+        mime=$(file -b --mime-type -- "$f" 2>/dev/null)
+        case "$mime" in
+            image/svg+xml) ;;          # awww/hyprpaper не умеют SVG — пропускаем
+            image/*)       printf '%s\0' "$f" ;;
+        esac
+    done
+)
+
+notify() {
+    if command -v notify-send &>/dev/null; then
+        notify-send "Обои" "$1" 2>/dev/null || true
+    fi
+}
+
+if [ "${#WALLS[@]}" -eq 0 ]; then
+    notify "Изображения не найдены в $WALL_DIR"
+    exit 1
+fi
+
+# В файле состояния храним путь последних показанных обоев.
+# Следующий по списку берём от него — так добавление новых файлов не сбивает порядок.
+last=""
+[ -f "$STATE_FILE" ] && last=$(cat "$STATE_FILE" 2>/dev/null)
+
+idx=0
+if [ -n "$last" ]; then
+    for i in "${!WALLS[@]}"; do
+        if [ "${WALLS[$i]}" = "$last" ]; then
+            idx=$(( (i + 1) % ${#WALLS[@]} ))
+            break
+        fi
+    done
+fi
+
+WALL="${WALLS[$idx]}"
+
+# === Смена обоев в зависимости от окружения ===
+apply_wallpaper() {
+    local file="$1"
+
+    # Hyprland
+    if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
+        # awww (совместим с swww) — основной вариант в этой системе
+        if command -v awww &>/dev/null; then
+            if ! pgrep -x awww-daemon &>/dev/null; then
+                awww-daemon >/dev/null 2>&1 &
+                sleep 0.5
+            fi
+            if awww img "${AWWW_OPTS[@]}" "$file" >/dev/null 2>&1; then
+                return 0
+            fi
+        fi
+
+        # hyprpaper — резервный вариант
+        if command -v hyprpaper &>/dev/null; then
+            if ! pgrep -x hyprpaper &>/dev/null; then
+                hyprpaper >/dev/null 2>&1 &
+                sleep 0.5
+            fi
+            hyprctl hyprpaper preload "$file" >/dev/null 2>&1
+            if hyprctl hyprpaper wallpaper ",$file" >/dev/null 2>&1; then
+                return 0
+            fi
+        fi
+
+        return 1
+    fi
+
+    # Sway / Wayfire (swaybg)
+    if [ -n "${SWAYSOCK:-}" ] || command -v swaybg &>/dev/null; then
+        pkill -x swaybg 2>/dev/null || true
+        swaybg -i "$file" -m fill &
+        sleep 0.3
+        return 0
+    fi
+
+    # feh (X11)
+    if command -v feh &>/dev/null; then
+        feh --bg-fill "$file"
+        return 0
+    fi
+
+    # nitrogen (X11)
+    if command -v nitrogen &>/dev/null; then
+        nitrogen --set-zoom-fill --save "$file"
+        return 0
+    fi
+
+    # GNOME
+    if [ "${XDG_CURRENT_DESKTOP:-}" = "GNOME" ] || [ "${XDG_CURRENT_DESKTOP:-}" = "ubuntu:GNOME" ]; then
+        gsettings set org.gnome.desktop.background picture-uri "file://$file"
+        gsettings set org.gnome.desktop.background picture-uri-dark "file://$file"
+        return 0
+    fi
+
+    # KDE Plasma
+    if [ "${XDG_CURRENT_DESKTOP:-}" = "KDE" ] || [ "${XDG_CURRENT_DESKTOP:-}" = "plasma" ]; then
+        qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript \
+            "var allDesktops = desktops(); for (i=0;i<allDesktops.length;i++) { d = allDesktops[i]; d.wallpaperPlugin = 'org.kde.image'; d.currentConfigGroup = Array('Wallpaper','org.kde.image','General'); d.writeConfig('Image', 'file://$file') }"
+        return 0
+    fi
+
+    # XFCE
+    if [ "${XDG_CURRENT_DESKTOP:-}" = "XFCE" ]; then
+        for monitor in $(xfconf-query -c xfce4-desktop -p /backdrop -l | grep -E '/last-image$'); do
+            xfconf-query -c xfce4-desktop -p "$monitor" -s "$file"
+        done
+        return 0
+    fi
+
+    return 1
+}
+
+if apply_wallpaper "$WALL"; then
+    # Стабильный путь для hyprlock: всегда указывает на текущие обои.
+    ln -sfn "$WALL" "$CURRENT_LINK"
+    # Запоминаем показанный файл — в следующий раз будет следующий по списку.
+    printf '%s\n' "$WALL" > "$STATE_FILE"
+    notify "$(basename "$WALL")"
+else
+    notify "Не удалось сменить обои: окружение не поддерживается"
+    exit 1
+fi

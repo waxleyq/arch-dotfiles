@@ -1,0 +1,185 @@
+/* ===== Палитра ===== */
+@define-color fg        #e8e8ec;
+@define-color fg-active #ffffff;
+@define-color pill      rgba(16, 16, 20, 0.62);
+@define-color pill-hover rgba(32, 32, 38, 0.78);
+@define-color stroke    rgba(255, 255, 255, 0.09);
+
+/* ===== Общие настройки ===== */
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 15px;
+    font-weight: 500;
+    padding: 0;
+    margin: 0;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#waybar {
+    background: transparent;
+    color: @fg;
+}
+
+/* ===== Общий вид «пилюль» ===== */
+#workspaces,
+#custom-clock,
+#tray,
+#pulseaudio,
+#language,
+#custom-logout {
+    background: @pill;
+    border: 1px solid @stroke;
+    border-radius: 999px;
+    margin: 3px 0;
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+/* ===== Рабочие столы ===== */
+#workspaces {
+    padding: 2px 5px;
+}
+
+/* Один шрифт для всех иконок — иначе fallback подставляет разные
+   шрифты для разных глифов, и кружки выглядят неровно */
+#workspaces button,
+#workspaces .workspace-label {
+    font-family: "Symbols Nerd Font";
+    font-size: 18px;
+}
+
+#workspaces button {
+    color: @fg;
+    background: transparent;
+    border-radius: 999px;
+    padding: 0;
+    margin: 0 1px;
+    min-width: 22px;
+    min-height: 22px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Цвет задаём самому лейблу: тема GTK иначе может перекрасить его */
+#workspaces .workspace-label {
+    color: @fg;
+    opacity: 1;
+}
+
+#workspaces button:hover {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+}
+
+#workspaces button:hover .workspace-label {
+    color: @fg-active;
+}
+
+#workspaces button.active {
+    background: transparent;
+}
+
+#workspaces button.active .workspace-label {
+    color: @fg-active;
+}
+
+#workspaces button.active:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+#workspaces button.empty .workspace-label {
+    color: @fg;
+    opacity: 1;
+}
+
+#workspaces button.urgent .workspace-label {
+    color: #ff6b6b;
+}
+
+/* ===== Часы ===== */
+#custom-clock {
+    padding: 0 18px;
+    letter-spacing: 0.04em;
+}
+
+#custom-clock:hover {
+    background: @pill-hover;
+}
+
+/* ===== Трей ===== */
+#tray {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+/* Каждая иконка — в отдельной круглой подложке */
+#tray > .passive,
+#tray > .active,
+#tray > .needs-attention {
+    background: @pill;
+    border: 1px solid @stroke;
+    border-radius: 999px;
+    margin: 0 1px;
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+/* EventBox не учитывает padding в размере, поэтому расширяем
+   квадратную область иконки отступами — получается круг 28×28 */
+#tray > .passive image,
+#tray > .active image,
+#tray > .needs-attention image {
+    margin: 0 4px;
+}
+
+#tray > .passive:hover,
+#tray > .active:hover,
+#tray > .needs-attention:hover {
+    background: @pill-hover;
+}
+
+/* ===== Звук ===== */
+#pulseaudio {
+    padding: 0 10px;
+}
+
+#pulseaudio:hover {
+    background: @pill-hover;
+}
+
+/* ===== Раскладка ===== */
+#language {
+    padding: 0 10px;
+}
+
+#language:hover {
+    background: @pill-hover;
+}
+
+/* ===== Кнопка выхода ===== */
+#custom-logout {
+    padding: 0 14px;
+    font-size: 18px;
+    color: @fg;
+}
+
+#custom-logout:hover {
+    background: rgba(255, 70, 70, 0.16);
+    border-color: rgba(255, 70, 70, 0.45);
+    color: #ff7a7a;
+}
+
+/* ===== Тултипы ===== */
+tooltip {
+    background: rgba(14, 14, 18, 0.94);
+    border: 1px solid @stroke;
+    border-radius: 12px;
+    color: @fg;
+}
+
+tooltip label {
+    padding: 8px 10px;
+    font-size: 13px;
+}

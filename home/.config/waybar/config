@@ -1,0 +1,119 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "spacing": 4,
+    "margin": "4px 10px 0px 10px",
+    "signal": 1,
+
+    "modules-left": ["hyprland/workspaces"],
+    "modules-center": ["custom/clock"],
+    "modules-right": ["tray", "pulseaudio", "hyprland/language", "custom/logout"],
+
+"hyprland/workspaces": {
+    "format": "{icon}",
+    "on-click": "activate",
+    "format-icons": {
+        "active": "\uf444",
+        "default": "\uf4c3"
+    },
+    "sort-by-number": true,
+    "persistent-workspaces": {
+        "1": [],
+        "2": [],
+        "3": [],
+        "4": [],
+        "5": []
+    }
+},
+
+"custom/clock": {
+    "exec": "~/.config/waybar/clock_toggle.sh",
+    "interval": 1,
+    "return-type": "json",
+    "on-click": "exec ~/.config/waybar/clock_switch.sh",
+    "signal": 1
+},
+
+"custom/logout": {
+    "format": "⏻",
+    "on-click": "exec ~/.config/waybar/power-menu.sh",
+    "tooltip": "Выход из системы"
+},
+
+"pulseaudio": {
+    "format": "\udb81\udd7e <span size='smaller' weight='bold'>{volume}%</span>",
+    "format-muted": "\udb81\udd80",
+    "on-click": "exec pavucontrol",
+    "scroll-step": 5
+},
+
+
+    "battery": {
+        "bat": "BAT1",
+        "interval": 60,
+        "format": "{icon}  {capacity}%",
+        "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
+    },
+
+    "memory": {
+        "interval": 30,
+        "format": "\uf4bc  {used:0.1f}G"
+    },
+
+    "temperature": {
+        "format": "{temperatureC}°C"
+    },
+
+    "network": {
+        "format": "",
+        "format-ethernet": "\udb83\udc9d",
+        "format-wifi": "{icon}",
+        "format-disconnected": "\udb83\udc9c",
+        "format-icons": ["\udb82\udd2f", "\udb82\udd1f", "\udb82\udd22", "\udb82\udd25", "\udb82\udd28"],
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+        "tooltip-format-ethernet": "{ifname}",
+        "tooltip-format-disconnected": "Disconnected",
+    },
+
+    "bluetooth": {
+        "format": "\udb80\udcaf",
+        "format-disabled": "\udb80\udcb2",
+        "format-connected": "\udb80\udcb1",
+        "tooltip-format": "{controller_alias}\t{controller_address}",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}"
+    },
+
+"hyprland/language": {
+    "format": "<span weight='bold' size='smaller'>{}</span>",
+    "format-en": "EN",
+    "format-ru": "RU"
+},
+
+    "tray": {
+        "icon-size": 20,
+        "spacing": 4
+    },
+
+    "custom/platform-profile": {
+	"format": "{icon} ",
+	"exec": "~/.config/waybar/platform_profile.sh",
+	"return-type": "json",
+	"restart-interval": 1,
+	"format-icons": {
+	    "quiet": "\udb80\udf2a",
+	    "balanced": "\udb80\ude10",
+	    "performance": "\uf427",
+            "default": "?"
+	},
+    },
+
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "\udb80\udd76",
+            "deactivated": "\udb83\udfaa"
+        }
+    }
+}

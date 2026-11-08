@@ -1,0 +1,15 @@
+# Not required for the look. Install with restore.sh --with-optional-apps or manually.
+telegram-desktop
+steam
+libreoffice-fresh
+libreoffice-fresh-ru
+obs-studio
+gpu-screen-recorder
+gpu-screen-recorder-ui
+micro
+hypridle
+swappy
+hyprpicker
+network-manager-applet
+thunar-volman
+file-roller

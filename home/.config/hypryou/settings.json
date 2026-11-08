@@ -1,0 +1,12 @@
+{
+    "appearance.dark_mode": true,
+    "__version__": 1,
+    "floating_bar": false,
+    "floating_sidebar": false,
+    "corners": true,
+    "input.kb_layout": "us,ru",
+    "input.change_layout": "grp:alt_shift_toggle",
+    "apps.editor": "nvim",
+    "apps.files": "thunar",
+    "apps.terminal": "kitty"
+}

@@ -1,0 +1,149 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+    "spacing": 6,
+    "margin": "6px 10px 0px 10px",
+    "signal": 1,
+
+    "modules-left": ["custom/music", "custom/cava", "custom/media", "hyprland/workspaces"],
+    "modules-center": ["custom/clock"],
+    "modules-right": ["tray", "pulseaudio", "hyprland/language", "custom/logout"],
+
+"hyprland/workspaces": {
+    "format": "{icon}",
+    "on-click": "activate",
+    "format-icons": {
+        "active": "\uf444",
+        "default": "\uf4c3"
+    },
+    "sort-by-number": true,
+    "persistent-workspaces": {
+        "1": [],
+        "2": [],
+        "3": [],
+        "4": [],
+        "5": []
+    }
+},
+
+"custom/clock": {
+    "exec": "~/.config/waybar/clock_toggle.sh",
+    "interval": 1,
+    "return-type": "json",
+    "on-click": "exec ~/.config/waybar/clock_switch.sh",
+    "signal": 1
+},
+
+"custom/cava": {
+    "exec": "~/.config/waybar/cava_waybar.py",
+    "format": "{}",
+    "escape": false,
+    "tooltip": false,
+    "tooltip-format": "Режим 1 — эквалайзер cava\nРежим 2 — управление мультимедиа\nРежим 3 — скрыто\nЛКМ — сменить режим",
+    "hide-empty-text": true,
+    "on-click": "~/.config/waybar/cava_action.sh click"
+},
+
+"custom/music": {
+    "format": "\uf001",
+    "tooltip": false,
+    "on-click": "~/.config/waybar/music_switch.sh"
+},
+
+"custom/media": {
+    "exec": "~/.config/waybar/media_button.sh",
+    "interval": 1,
+    "signal": 9,
+    "format": "{}",
+    "escape": false,
+    "tooltip-format": "Режим мультимедиа\nЛКМ — пауза/воспроизведение\nСКМ — предыдущий трек\nПКМ — следующий трек",
+    "hide-empty-text": true,
+    "exec-on-event": false,
+    "on-click": "~/.config/waybar/media_control.sh play-pause",
+    "on-click-middle": "~/.config/waybar/media_control.sh prev",
+    "on-click-right": "~/.config/waybar/media_control.sh next"
+},
+
+"custom/logout": {
+    "format": "⏻",
+    "on-click": "exec nwg-bar",
+    "tooltip": "Выход из системы"
+},
+
+"pulseaudio": {
+    "format": "\udb81\udd7e <span size='smaller' weight='bold'>{volume}%</span>",
+    "format-muted": "\udb81\udd80",
+    "on-click": "exec pavucontrol",
+    "scroll-step": 5
+},
+
+
+    "battery": {
+        "bat": "BAT1",
+        "interval": 60,
+        "format": "{icon}  {capacity}%",
+        "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
+    },
+
+    "memory": {
+        "interval": 30,
+        "format": "\uf4bc  {used:0.1f}G"
+    },
+
+    "temperature": {
+        "format": "{temperatureC}°C"
+    },
+
+    "network": {
+        "format": "",
+        "format-ethernet": "\udb83\udc9d",
+        "format-wifi": "{icon}",
+        "format-disconnected": "\udb83\udc9c",
+        "format-icons": ["\udb82\udd2f", "\udb82\udd1f", "\udb82\udd22", "\udb82\udd25", "\udb82\udd28"],
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+        "tooltip-format-ethernet": "{ifname}",
+        "tooltip-format-disconnected": "Disconnected",
+    },
+
+    "bluetooth": {
+        "format": "\udb80\udcaf",
+        "format-disabled": "\udb80\udcb2",
+        "format-connected": "\udb80\udcb1",
+        "tooltip-format": "{controller_alias}\t{controller_address}",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}"
+    },
+
+"hyprland/language": {
+    "format": "<span weight='bold' size='smaller'>{}</span>",
+    "format-en": "EN",
+    "format-ru": "RU"
+},
+
+    "tray": {
+        "icon-size": 20,
+        "spacing": 4
+    },
+
+    "custom/platform-profile": {
+	"format": "{icon} ",
+	"exec": "~/.config/waybar/platform_profile.sh",
+	"return-type": "json",
+	"restart-interval": 1,
+	"format-icons": {
+	    "quiet": "\udb80\udf2a",
+	    "balanced": "\udb80\ude10",
+	    "performance": "\uf427",
+            "default": "?"
+	},
+    },
+
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "\udb80\udd76",
+            "deactivated": "\udb83\udfaa"
+        }
+    }
+}

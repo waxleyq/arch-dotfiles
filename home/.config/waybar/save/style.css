@@ -1,0 +1,115 @@
+@define-color foreground #eeeeee;
+@define-color foreground-inactive #aaaaaa;
+@define-color background #000000;
+@define-color active-color #eeeeee;
+@define-color module-bg rgba(0, 0, 0, 0.7);
+@define-color module-border rgba(255, 255, 255, 0.08);
+
+* {
+    font-family: JetBrainsMono Nerd Font;
+    font-size: 17px;
+    padding: 0;
+    margin: 0;
+}
+
+/* Делаем фон waybar прозрачным */
+#waybar {
+    color: @foreground;
+    background-color: transparent;
+}
+
+/* ===== ЛЕВАЯ ЧАСТЬ - РАБОЧИЕ СТОЛЫ ===== */
+#workspaces {
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    padding: 0 8px;
+    margin: 2px 4px;
+}
+
+#workspaces button {
+    color: @foreground;
+    padding: 0 0.5em;
+    background: transparent;
+    border: none;
+    min-width: 0;
+}
+
+#workspaces button:last-child {
+    padding-right: 0.7em;
+}
+
+#workspaces button.empty {
+    color: @foreground-inactive;
+}
+
+#workspaces button:hover {
+    background: transparent;
+    color: @foreground;
+    box-shadow: none;
+}
+
+#workspaces button.active {
+    color: @active-color;
+}
+
+#workspaces button.active:hover {
+    background: transparent;
+    color: @active-color;
+}
+
+/* ===== ЦЕНТРАЛЬНАЯ ЧАСТЬ - ЧАСЫ ===== */
+#custom-clock {
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    padding: 0 16px;
+    margin: 2px 4px;
+}
+
+/* ===== ПРАВАЯ ЧАСТЬ - ВСЕ ОСТАЛЬНЫЕ МОДУЛИ ===== */
+#tray,
+#pulseaudio,
+#language,
+#custom-logout {
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    padding: 0 8px;
+    margin: 2px 4px;
+}
+
+/* ===== КНОПКА ВЫХОДА ===== */
+#custom-logout {
+    padding: 0 12px;
+    font-size: 20px;
+    color: #eeeeee;
+    transition: all 0.2s ease;
+}
+
+#custom-logout:hover {
+    background: rgba(255, 50, 50, 0.15);
+    border-color: rgba(255, 50, 50, 0.4);
+    color: #ff6b6b;
+}
+
+/* ===== ОТДЕЛЬНЫЕ НАСТРОЙКИ ===== */
+#memory,
+#custom-platform-profile {
+    padding-left: 1em;
+}
+
+#pulseaudio {
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+}
+
+#language {
+    margin-top: 2px;
+    padding-top: 2px;
+}
+
+#tray {
+    padding-left: 8px;
+    padding-right: 8px;
+}

@@ -1,0 +1,18 @@
+#!/bin/bash
+# Скриншот выделенной области прямо в буфер обмена.
+# Нажал клавиши → выделил область → вставляешь (Ctrl+V).
+# Требует: grim, slurp, wl-clipboard
+
+AREA=$(slurp) || exit 1
+
+FILE="/tmp/screenshot_$$.png"
+
+# Делаем снимок области в файл
+grim -g "$AREA" "$FILE" || { rm -f "$FILE"; exit 1; }
+
+# Копируем файл в буфер обмена как изображение
+wl-copy --type image/png "$FILE"
+
+rm -f "$FILE"
+
+notify-send -t 2000 "Скриншот" "Область скопирована в буфер обмена"
